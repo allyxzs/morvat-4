@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101016" />
+  <meta name="description" content="Morvat NecroScope: autópsia estática local para código Python." />
+  <title>Morvat — NecroScope</title>
+  <link rel="icon" type="image/png" href="/assets/morvat-logo.png" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard"><img src="/assets/morvat-logo.png" alt="" /><span>MORVAT<small>NECROSCOPE 2.0</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <button class="nav-item active" data-view="scan"><span class="nav-icon">⌘</span> Autópsia <span class="nav-count">01</span></button>
+        <button class="nav-item" data-view="history"><span class="nav-icon">◷</span> Cripta <span class="nav-count" id="history-count">—</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-card"><div class="local-icon">◉</div><div><strong>LOCAL-FIRST</strong><span>Seu código fica aqui.</span></div><i></i></div>
+        <a class="side-link" href="https://github.com/allyxzs/morvat-4" target="_blank" rel="noreferrer">Sobre o Morvat <span>↗</span></a>
+        <div class="side-version"><span>BUILD 2.0.0</span><span class="online"><i></i> ONLINE</span></div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div class="breadcrumbs">WORKSPACE <span>/</span> <strong id="crumb">AUTÓPSIA</strong></div><div class="top-actions"><span class="safe-pill"><i></i> CÓDIGO NÃO É EXECUTADO</span><button class="icon-button" aria-label="Ajuda" id="help-button">?</button></div></header>
+      <section class="view" id="scan-view">
+        <div class="page-heading"><div><div class="eyebrow"><span></span> PROTOCOLO DE AUTÓPSIA 02</div><h1>Vamos abrir<br/><em>o código.</em></h1><p>Uma leitura estática. Os sinais certos. Nenhum ritual executa seu programa.</p></div><div class="heading-orbit"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><img src="/assets/morvat-logo.png" alt="" /></div></div>
+        <div class="summary-grid">
+          <article class="summary-card score-card"><div class="card-label">ÍNDICE DE ENTROPIA <span>HEURÍSTICO</span></div><div class="score-line"><strong id="score-number">—</strong><small>/ 100</small><div class="score-badge" id="score-badge">AGUARDANDO LEITURA</div></div><div class="score-rail"><i id="score-rail"></i></div><div class="score-legend"><span>ESTÁVEL</span><span>OBSERVAR</span><span>CRÍTICO</span></div></article>
+          <article class="summary-card"><div class="card-label">ACHADOS TOTAIS <span class="tiny-icon">⌕</span></div><div class="stat-number" id="findings-total">—</div><div class="stat-foot"><i class="violet-dot"></i><span id="findings-caption">Pronto para iniciar</span></div></article>
+          <article class="summary-card"><div class="card-label">SINAIS DE SEGURANÇA <span class="tiny-icon">◈</span></div><div class="stat-number" id="security-total">—</div><div class="stat-foot"><i class="amber-dot"></i><span>heurísticas Python</span></div></article>
+          <article class="summary-card"><div class="card-label">ESTRUTURA <span class="tiny-icon">⌘</span></div><div class="stat-number stat-text" id="syntax-state">Aguardando</div><div class="stat-foot"><i class="green-dot"></i><span id="code-stats">AST · Python</span></div></article>
+        </div>
+        <div class="workspace-grid">
+          <section class="panel editor-panel">
+            <div class="panel-heading"><div><span class="panel-index">A /</span><h2>Material da autópsia</h2></div><div class="editor-actions"><label class="file-button" for="file-picker">↑ <span>Abrir .py</span></label><input id="file-picker" type="file" accept=".py,text/x-python,text/plain" /><button class="text-button" id="sample-button">Carregar amostra</button></div></div>
+            <div class="file-bar"><span class="file-type">PY</span><span id="file-name">amostra.py</span><span class="file-privacy"><i></i> ARQUIVO LOCAL</span></div>
+            <div class="editor-wrap"><div class="line-numbers" id="line-numbers">1<br/>2<br/>3<br/>4<br/>5<br/>6<br/>7<br/>8<br/>9<br/>10<br/>11<br/>12</div><textarea id="source-code" spellcheck="false" aria-label="Código Python para análise" autocapitalize="off" autocomplete="off"></textarea></div>
+            <div class="editor-footer"><span><i></i> <span id="editor-status">AMOSTRA CARREGADA</span></span><span id="char-count">0 bytes · LIMITE 1 MB</span></div>
+            <div class="scan-footer"><span>ANÁLISE ESTÁTICA <b>·</b> SEM EXECUÇÃO</span><button class="scan-button" id="scan-button"><span>✣</span> Iniciar autópsia <kbd>↵</kbd></button></div>
+          </section>
+          <section class="panel findings-panel">
+            <div class="panel-heading"><div><span class="panel-index">B /</span><h2>Relatório de campo</h2></div><button class="refresh-button" id="refresh-button" aria-label="Atualizar relatório">↻</button></div>
+            <div class="report-state" id="report-state"><div class="empty-sigil">✣</div><strong>O arquivo ainda repousa.</strong><p>Inicie uma autópsia para trazer os sinais à superfície.</p><div class="empty-meta"><span>AST</span><i></i><span>SEGURANÇA</span><i></i><span>MEMÓRIA</span></div></div>
+            <div class="report-content hidden" id="report-content"><div class="report-summary"><div class="summary-avatar">✣</div><div><strong id="report-title">Leitura concluída</strong><span id="report-subtitle">amostra.py · agora mesmo</span></div><span class="report-status" id="report-status">ESTÁVEL</span></div><p class="report-commentary" id="report-commentary"></p><div class="finding-filters"><button class="filter active" data-filter="all">Todos <span id="filter-all">0</span></button><button class="filter" data-filter="critical">Crítico</button><button class="filter" data-filter="high">Alto</button><button class="filter" data-filter="medium">Médio</button><button class="filter" data-filter="low">Baixo</button></div><div class="finding-list" id="finding-list"></div></div>
+          </section>
+        </div>
+        <div class="bottom-note"><span>✧</span><strong>Nota do legista</strong><p>O índice de entropia é um sinal heurístico para priorizar revisões. Ele não substitui análise humana, testes ou ferramentas especializadas.</p><a href="https://github.com/allyxzs/morvat-4#metodologia-e-limites" target="_blank" rel="noreferrer">METODOLOGIA ↗</a></div>
+      </section>
+      <section class="view history-view hidden" id="history-view"><div class="eyebrow"><span></span> MEMÓRIA EPISÓDICA</div><h1>A cripta<br/><em>se lembra.</em></h1><p class="history-intro">Auditorias recentes guardadas no banco SQLite local.</p><section class="panel history-panel"><div class="panel-heading"><div><span class="panel-index">C /</span><h2>Registros recentes</h2></div><button class="refresh-button" id="history-refresh">↻</button></div><div id="history-list" class="history-list"><div class="history-empty">Nenhuma auditoria salva ainda.</div></div></section></section>
+      <footer class="footer"><span>MORVAT <b>·</b> MODULAR OVERRIDE & VULNERABILITY ANALYSIS TECHNICIAN</span><span>FEITO PARA SISTEMAS QUE MERECEM UMA SEGUNDA VIDA</span></footer>
+    </main>
+  </div>
+  <dialog id="help-dialog"><div class="dialog-head"><span>GUIA RÁPIDO</span><button id="close-help" aria-label="Fechar">×</button></div><h2>O que o Morvat faz?</h2><p>Analisa sintaxe, estrutura e alguns padrões de segurança em arquivos Python. O verificador é heurístico: pode haver falsos positivos e ele não substitui ferramentas especializadas.</p><p>O programa analisado nunca é executado. O conteúdo fica no processo local; a cripta armazena resumo e achados com valores sensíveis ocultados.</p><button id="close-help-2" class="scan-button">Entendi</button></dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>
