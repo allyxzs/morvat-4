@@ -1,2 +1,2 @@
-"""Morvat 2: local-first static code auditor."""
-__version__ = "2.0.0"
+"""Morvat 4: local-first static code auditor."""
+__version__ = "4.0.0"

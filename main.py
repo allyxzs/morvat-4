@@ -1,4 +1,4 @@
-"""Command-line entry point for Morvat 2."""
+"""Command-line entry point for Morvat 4."""
 import argparse
 import sys
 from morvat import __version__

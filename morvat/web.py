@@ -85,7 +85,7 @@ def serve(host: str | None = None, port: int | None = None) -> None:
     host = host or config.host
     port = port or config.port
     server = ThreadingHTTPServer((host, port), MorvatHandler)
-    print(f"Morvat 2.0 local em http://{host}:{port}")
+    print(f"Morvat 4 local em http://{host}:{port}")
     print("O código analisado não é executado nem enviado para serviços externos.")
     try:
         server.serve_forever()

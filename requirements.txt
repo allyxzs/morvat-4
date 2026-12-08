@@ -1,1 +1,1 @@
-# Morvat 2.0 usa somente a biblioteca padrão do Python.
+# Morvat 4 usa somente a biblioteca padrão do Python.
